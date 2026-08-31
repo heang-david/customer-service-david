@@ -14,7 +14,7 @@ import java.time.Duration;
 public class WebClientConfig {
 
     @Bean
-    public WebClient accountWebClient(@Value("${account-server.url}") String baseUrl) {
+    public WebClient accountWebClient(@Value("${account-service.url}") String baseUrl) {
         HttpClient httpClient = HttpClient.create()
                 .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 3000)
                 .responseTimeout(Duration.ofSeconds(3));

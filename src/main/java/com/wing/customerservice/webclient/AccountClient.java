@@ -16,6 +16,7 @@ import org.springframework.web.reactive.function.client.WebClientRequestExceptio
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
+
 @Component
 @RequiredArgsConstructor
 public class AccountClient {
@@ -25,14 +26,14 @@ public class AccountClient {
     public AccountDto getAccount(Long id) {
         try {
             return accountWebClient.get()
-                    .uri("/api/accounts/{id}", id)
+                    .uri("/api/v1/accounts/{id}", id)
                     .retrieve()
                     .onStatus(status -> status.value() == HttpStatus.NOT_FOUND.value(), response ->
                             Mono.error(new BusinessException(
-                                    ErrorCode.CUSTOMER_NOT_FOUND, "Account not found with id: " + id)))
+                                    ErrorCode.CUSTOMER_NOT_FOUND, "customer not found with id: " + id)))
                     .onStatus(HttpStatusCode::is4xxClientError, response ->
                             Mono.error(new BusinessException(
-                                    ErrorCode.BAD_REQUEST, "Account service rejected request for id: " + id)))
+                                    ErrorCode.CUSTOMER_NOT_FOUND, "Customer service rejected request for id: " + id)))
                     .onStatus(HttpStatusCode::is5xxServerError, response ->
                             Mono.error(new AccountServiceUnavailableException(
                                     "Account service returned a server error", null)))
